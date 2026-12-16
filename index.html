@@ -339,6 +339,76 @@ dialog.boardSheet{--bar:50px;--sheetWidth:min(99vw,calc((99dvh - var(--bar) - 3p
 .boardSheet .boardArea.big{cursor:grab}.boardSheet .boardArea.big:active{cursor:grabbing}
 @media(max-width:720px),(max-height:550px){dialog.boardSheet{--bar:40px}.boardSheet .pophead{padding:0 .5em}.boardSheet .pophead b{gap:.2em}.boardSheet .boardControl{padding-inline:.38em}.boardSheet .boardControl svg{display:none}}
 
+.task .assignment{grid-template-columns:56% 40%;gap:2.8%;align-items:center}
+.task .assignment aside{padding:1.3em 1.4em 1.45em;background:linear-gradient(112deg,#100e0be3,#15120ed1 70%,#17140fc9);border-top:2px solid #d7ae6b;border-bottom:1px solid #d7ae6b88;box-shadow:0 1em 3.2em #05040242}
+.task .assignment .topic{font:750 1.42em/1.6 var(--ser);color:#ffdfa3;letter-spacing:.018em;border-bottom:1px solid #e1b77470;padding:0 0 .8em;margin:0 0 .86em;text-wrap:balance}
+.task .assignment aside h2{font-size:2.06em;margin:.15em 0 .27em}
+.task .assignment .dispatchText{font:600 1.2em/1.8 var(--ser);color:#fff7e8;letter-spacing:.015em;text-align:justify}
+.task .assignment .rules{margin:1.1em 0 .55em;color:#e8c389;font-size:.96em;letter-spacing:.055em}
+.task .assignment .draft{padding:1.5em 1.85em}
+.cabinet>p.shortInquiry{font:720 1.45em/1.55 var(--ser);color:#ffdb9b;letter-spacing:.07em;margin:.63em 0 0}
+.testimony .disputed{margin-top:.75em;border-left:.21em solid #9a372d;padding:.56em .92em .72em;background:#a5442010}
+.testimony .disputed b{font:700 .9em/1.5 sans-serif;color:#802619;letter-spacing:.1em}
+.testimony .disputed p{color:#522314;font:700 1.17em/1.72 var(--ser);margin-top:.12em}
+.disputed mark,.decision mark{background:none;color:#98261a;text-decoration:underline wavy #b2311e .075em;text-underline-offset:.24em;text-decoration-skip-ink:none}
+.testimony .ask{padding:.55em 0}
+.analysis .revisit{display:flex;align-items:baseline;gap:.74em;margin:.7em 0 .58em;border-left:.21em solid #813629;padding:.52em .86em;background:linear-gradient(90deg,#9e461617,#ac5d2510)}
+.revisit b{white-space:nowrap;font:700 .92em/1.6 sans-serif;letter-spacing:.06em;color:#8b3221}
+.analysis .revisit p{color:#4d251a;font:750 1.28em/1.57 var(--ser);text-align:left;text-wrap:pretty}
+.analysis h2{margin:.23em 0 .18em;font-size:1.67em}
+.analysis>p{line-height:1.56}
+.analysis table{margin:.61em 0}
+.analysis .take{padding:.55em .85em;line-height:1.5}
+.verdict #app>.cast{background:linear-gradient(125deg,#15100dcc,#0e110ec4),var(--grain);box-shadow:inset 0 0 15vw #100c09c2}
+.ruling{width:min(81vw,1560px);margin:auto;padding:3.4vh 0;font-size:min(1.48vw,2.8vh)}
+.decision{position:relative;background:var(--sheet),#f1e2c7;color:#302416;box-shadow:0 0 0 1px #c2a377,3px 5px #a1855e,6px 9px #e1d2b5,0 22px 55px #0c0605a8;padding:1.7em 2.5em 2.15em;isolation:isolate}
+.decision .meta{font-size:.83em;letter-spacing:.12em}
+.decisionLine{display:flex;align-items:center;justify-content:space-between;min-height:4.7em;gap:.5em}
+.decisionLine h2{font-size:1.85em;letter-spacing:.08em;color:#802619}
+.decisionLine .stamp{font-size:.92em;transform:rotate(-8deg);letter-spacing:.035em}
+.decision .quote{position:relative;border-block:1px dashed #8e693e99;display:flex;align-items:center;min-height:7.65em;font:740 1.79em/1.84 var(--ser);text-align:left;letter-spacing:.025em;padding-block:.52em;text-wrap:pretty}
+.decision:not(.passed){cursor:pointer}
+.decision.passed .quote,.passed .decisionLine h2{color:#174637}
+.decision.passed .quote{animation:rewrite .68s cubic-bezier(.22,.61,.36,1) both}
+.decision.passed .stamp{animation:slam .42s .42s both}
+.decision.passed:after{content:"";position:absolute;top:25%;bottom:9%;left:5%;width:2px;background:#a47837;opacity:0;box-shadow:1px 0 18px #bc7e35;animation:checkSweep .68s cubic-bezier(.22,.61,.36,1)}
+@keyframes checkSweep{0%{left:5%;opacity:0}15%,85%{opacity:.9}100%{left:95%;opacity:0}}
+@media(max-width:900px){
+ .task .assignment{gap:1.35em}
+ .analysis .revisit{display:block;padding:.58em .65em}
+ .analysis .revisit p{font-size:1.13em}
+ .testimony .disputed p{font-size:1.09em}
+ .task .assignment .topic{font-size:1.2em}
+ .task .assignment .dispatchText{font-size:1.08em}
+ .task .assignment .draft,.task .assignment aside{padding:1em}
+ .task .assignment aside h2{font-size:1.7em}
+ .cabinet>p.shortInquiry{font-size:1.18em;letter-spacing:.025em}
+ .ruling{width:90vw;font-size:clamp(15px,2.1vw,19px)}
+ .decision{padding:1.25em 1.22em 1.65em}
+ .decision .quote{font-size:1.42em;min-height:9.5em}
+ .decisionLine h2{font-size:1.44em}
+ .decision .meta{letter-spacing:0;font-size:.78em}
+ .decisionLine .stamp{font-size:.8em}
+}
+@media(max-width:900px) and (orientation:portrait),(max-width:620px){
+ .task .assignment{grid-template-columns:1fr}
+ .task .assignment aside{grid-row:1}
+}
+@media(max-width:620px){
+ .verdict footer button{font-size:.93em;padding:.6em .55em}
+ .decision .quote{min-height:11.2em;font-size:1.29em}
+ .ruling{width:92vw}
+}
+@media(prefers-reduced-motion:reduce){.decision.passed .quote,.decision.passed .stamp,.decision.passed:after{animation:none}}
+.decision .quote{display:grid;grid-template-columns:minmax(0,1fr);justify-content:start}
+.decision .quote>span{grid-area:1/1;align-self:center}
+.decision.passed .quote{animation:none}
+.decision.passed .revisionText{animation:rewrite .68s cubic-bezier(.22,.61,.36,1) both}
+.decision.passed .priorText{color:#302416;animation:clearPrior .68s cubic-bezier(.22,.61,.36,1) both}
+@keyframes clearPrior{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@media(max-width:900px){.decision .sentenceGap{display:none}}
+@media(prefers-reduced-motion:reduce){.decision .priorText{display:none}.decision.passed .revisionText{animation:none}}
+
 </style></head>
 <body><div id="cwBoot" role="status" aria-live="polite"><div>
 <small>世界历史档案室　 /　 CW–16</small>
@@ -535,7 +605,7 @@ const labels=[['雅尔塔公报','美方备忘录','斯大林谈话','铁幕演�
 const original=['1946年，丘吉尔发表铁幕演说，*标志着美苏冷战正式开始*。','马歇尔计划是美国出于人道主义推行的经济援助，*不具有政治目的*。','柏林危机中，美苏双方始终没有直接交战，由此可见，*冷战时期的美苏关系处于和平状态*。','1949年，北约成立，*世界两极格局正式形成*，*各国完全按照社会制度选择阵营*。']
 const corrected=['1946年，铁幕演说拉开冷战的舆论序幕。1947年，杜鲁门主义出台，标志着美苏冷战开始。','马歇尔计划促进西欧经济恢复，也服务于美国控制西欧、遏制苏联的政治目标。','柏林危机中，美苏激烈对抗又避免直接交战。1949年德国分裂，欧洲冷战对峙局面基本形成。','1955年，华约成立，与北约形成对峙，两极格局正式形成。各国选择还受到自身利益和安全需求的影响。']
 const prompts=[
-['美苏两国的社会制度和意识形态差异早已存在，为什么二战期间能够合作，战后却走向对抗？','丘吉尔的铁幕演说和杜鲁门的国会咨文都表达了对苏联的警惕，为什么前者被视为冷战的舆论序幕，后者却成为冷战开始的标志？','请从发言人身份、讲话内容、实际行动三个角度进行比较。'],
+['美苏两国社会制度和意识形态差异早已存在，为什么二战期间能够合作，战后却走向对抗？','为什么丘吉尔的铁幕演说被视为冷战舆论的序幕，而杜鲁门国会咨文成为冷战开始的标志？','请从发言人身份、讲话内容、实际行动三个角度进行比较。'],
 ['同一项援助计划，为什么美国在公开演说和内部报告中的表述侧重点不同？结合两份史料，分析美国推行马歇尔计划的目的。','美国推出马歇尔计划，苏联组建经互会，这让欧洲在经济上形成了怎样的格局？','对读公开演说与内部报告，再用维辛斯基的发言补充苏方视角。'],
 ['面对苏联的封锁，美英等国为什么宁愿投入大量人力、物力进行空运，也没有选择直接以武力突破封锁？这体现了冷战怎样的特点？','1949年5月，柏林封锁已经解除，为什么几个月后德国却走向了分裂？德国分裂对欧洲局势产生了怎样的影响？','结合交通图和美国电报，区分一次危机的解除与德国前途问题的解决。'],
 ['1949年，北约已经成立，德国也已经分裂，为什么直到1955年华约成立，才标志着世界两极格局正式形成？','北约和华约都声称要维护成员国的安全，为什么两大军事集团的建立反而加剧了国际局势的紧张？','从一个成员国和对方集团两个角度，想一想“共同防御”意味着什么。']]
@@ -664,7 +734,7 @@ ${order?'':`<div class="qshot"><div class="mount">${photo(k)}${clip}<div class="
 ${order?`<div class="sequence">${opts.map((o,i)=>{let c=(b?answ:chosen)[i];return B('del:'+i,`<small>${b?order[i]:'0'+(i+1)}</small>${c?'<b>'+c+'</b> '+opts[letters.indexOf(c)]:i?'…':'依次点选'}`,!c?'empty':b?'fixed':'','',b||!c)}).join('')}</div>`:''}
 <div class="options">${buttons}</div>
 ${result}</section></div>`}
-const mission=['1955年12月，一份美苏关系调查报告因四处结论存疑，被驳回重审。','请以档案复核专员的身份，查阅本组卷宗，依据史料修正结论，和全班一起完成归档。']
+const mission=['1955年12月，一份美苏关系调查报告因四处结论存疑被驳回重审。','请以档案复核专员的身份查阅本组卷宗，依据史料修正结论，和全班一起完成归档。','美苏如何从战时盟友走向对抗？']
 const originalDiagram=A.curtain
 let mapped=false
 Object.assign(photos,{
@@ -801,8 +871,8 @@ function timeText(){return N(Math.floor(rest/60))+':'+N(rest%60)}
 function updateTimer(){if(deadline){rest=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(!rest){deadline=0;snd(633,.4,.11);toast('调查时间到，请准备复核汇报')}}document.querySelectorAll('.clock').forEach(e=>e.textContent=timeText())}
 setInterval(updateTimer,400)
 function header(){return `<header>${B('home',I('box')+'世界历史档案室','brand','返回封面')}<span class="crumb">九年级下册　/　第 16 课　冷战</span><div class="grow"></div>${student?'<b>学生调查</b>':(pos=='home'?B('handout',I('doc')+'学生档案','ghost sheetbtn'):B('timer','<span class="clock">'+timeText()+'</span>','ghost','调查计时')+B('board','课堂板书','ghost boardbtn'))+B('edit',I('pen')+'<span>编辑课件</span>','ghost editbtn','编辑课件')}${tools()}${B('menu',I('menu')+'卷宗目录','menu')}</header>`}
-function intake(){return backdrop('yalta')+`<main class="assignment"><article class="page draft">${clip}<div class="meta">CW–16　/　初步总结报告 <span>课堂拟稿</span></div><h2>美苏关系调查档案</h2>${list()}<div class="returned"><span>${introTitle[5]}</span>${stamp('驳回重审','RETURNED')}</div></article><aside><div class="rubric">1955 年 12 月　/　复核委托</div><h2>档案复核专员</h2><p>${introTitle[4]}</p><div class="rules">核准时空　·　查验史料　·　据证立论</div>${B('hall','启动档案复核程序 '+I('next'),'red')}</aside></main>`+'<footer>'+B('home',I('prev')+'档案封面','ghost')+'<div class="grow"></div>'+B('film',I('play')+'重播片头','ghost')+'</footer>'}
-function hall(){return backdrop('dark')+`<div class="atlas"></div><main class="cabinet"><div class="rubric">CW–16　/　1945 — 1955　　　冷战的发生与两极格局的形成</div><h2>档案复核行动</h2><div class="dispatchNote"><span>${mission[0]}</span><span>${mission[1]}</span></div><p>${introTitle[4]}</p><div class="files">${vols.map((a,i)=>`<div class="file file${i}">${B('vol:'+i,`<small>卷宗　${N(i+1)}</small><div class="printcard">${im(a.im)}${clip}<i>${a.dates}</i></div><h3>${a.title}</h3><span>${team(i)}　${I('next')}</span>${(!student&&st[i].ok||student&&st[i].prepared)?stamp(student?'已整理':'已复核','CW–16'):''}`,'folderlink') }${student?'':B('direct:'+i,'复核汇报 '+I('next'),'quick')}</div>`).join('')}</div><p class="guide">两组独立复核同一卷　·　一组汇报，一组补充　·　全班逐卷修订个人档案</p></main>`+`<footer>${B(student?'home':'task',I('prev')+(student?'封面':'复核委托'),'ghost')}<div class="grow"></div>${student?B('rules','调查说明','red'):B('rules','调查说明','ghost')+B('run',deadline?'暂停计时':rest===480?'开始 8 分钟调查':rest?'继续计时':'重新计时','ghost')+B('final','最终复核　'+records()+'/4 '+I('next'),'red')}</footer>`}
+function intake(){return backdrop('yalta')+`<main class="assignment"><article class="page draft">${clip}<div class="meta">CW–16　/　初步总结报告 <span>课堂拟稿</span></div><h2>美苏关系调查档案</h2>${list()}<div class="returned"><span>${introTitle[5]}</span>${stamp('驳回重审','RETURNED')}</div></article><aside><p class="topic">${introTitle[4].replace('？两国','，<br>两国')}</p><div class="rubric">1955 年 12 月　/　复核委托</div><h2>档案复核专员</h2><p class="dispatchText">${mission[0]}${mission[1]}</p><div class="rules">核准时空　·　查验史料　·　据证立论</div>${B('hall','启动档案复核程序 '+I('next'),'red')}</aside></main>`+'<footer>'+B('home',I('prev')+'档案封面','ghost')+'<div class="grow"></div>'+B('film',I('play')+'重播片头','ghost')+'</footer>'}
+function hall(){return backdrop('dark')+`<div class="atlas"></div><main class="cabinet"><div class="rubric">CW–16　/　1945 — 1955　　　冷战的发生与两极格局的形成</div><h2>档案复核行动</h2><p class="shortInquiry">${mission[2]}</p><div class="files">${vols.map((a,i)=>`<div class="file file${i}">${B('vol:'+i,`<small>卷宗　${N(i+1)}</small><div class="printcard">${im(a.im)}${clip}<i>${a.dates}</i></div><h3>${a.title}</h3><span>${team(i)}　${I('next')}</span>${(!student&&st[i].ok||student&&st[i].prepared)?stamp(student?'已整理':'已复核','CW–16'):''}`,'folderlink') }${student?'':B('direct:'+i,'复核汇报 '+I('next'),'quick')}</div>`).join('')}</div><p class="guide">两组独立复核同一卷　·　一组汇报，一组补充　·　全班逐卷修订个人档案</p></main>`+`<footer>${B(student?'home':'task',I('prev')+(student?'封面':'复核委托'),'ghost')}<div class="grow"></div>${student?B('rules','调查说明','red'):B('rules','调查说明','ghost')+B('run',deadline?'暂停计时':rest===480?'开始 8 分钟调查':rest?'继续计时':'重新计时','ghost')+B('final','最终复核　'+records()+'/4 '+I('next'),'red')}</footer>`}
 function ev(){return `<div class="evidence">${labels[v].map((d,j)=>B('evi:'+j,I('doc')+d,'tag')).join('')}${v===3?B('img:group','同盟地图','tag'):''}</div>`}
 function frameHead(){let a=vols[v];return `<div class="headrow"><div>${B('hall',I('menu')+' 第'+cn[v]+'卷','label','返回四卷')}<h2>${a.title}</h2><i>${a.dates}</i></div><nav>${steps.slice(0,student?5:6).map((t,i)=>B(phases[i],t,phases[i]==pos?'active':'')).join('')}</nav></div>`}
 function caseIntro(){let a=vols[v];return `<div class="splash"><section><div class="rubric">FILE　${N(v+1)}　/　${team(v)}　 ·　${a.dates}</div><h1>${a.title}</h1><div class="subtitle">${a.sub}</div><div class="target"><b>存疑结论　${N(v+1)}</b><p>${ink(original[v])}</p></div></section><article class="page memo">${clip}<div class="meta">案情摘要<span>档号　CW–16 / ${N(v+1)}</span></div><p>${a.ctx}</p>${v===1?`<div class="frontdoc"><b>前情档案　·　杜鲁门国会咨文</b><p>${policy[0][3].replaceAll('*','')}</p>${B('evi:0','查阅出处 '+I('doc'),'under')}</div>`:`<div class="indexline">${labels[v].map((t,i)=>B('evi:'+i,N(i+1)+'　'+t,'')).join('')}</div>`}<div class="memofoot">基础解密　${ranges[v+1]-ranges[v]} 题　 /　 深度解密　2 问</div></article></div>${B('img:'+a.im,I('zoom')+photos[a.im][0]+'　'+photos[a.im][1],'imgcredit')}`}
@@ -811,12 +881,12 @@ function promptRows(){return prompts[v].slice(0,2).map((s,i)=>`<div class="ask">
 const guide='我们是第____组，负责复核____问题。通过查阅____档案，我们发现____。这说明____。因此，我们得出的结论是____。'
 function report(){
 let s=cur(),g=2*v+1,other=2*g+1-s.rep
-return `<div class="hearing"><article class="page testimony"><div class="meta">第${cn[v]}卷　/　复核依据<span>${team(v)}</span></div>${promptRows()}${ev()}</article><section><div class="rubric">档案复核专员　／　${student?'汇报准备':s.extra?'补充意见':'主组汇报'}</div>
+return `<div class="hearing"><article class="page testimony"><div class="meta">第${cn[v]}卷　/　复核依据<span>${team(v)}</span></div><div class="disputed"><b>待复核原句</b><p>${ink(original[v])}</p></div>${promptRows()}${ev()}</article><section><div class="rubric">档案复核专员　／　${student?'汇报准备':s.extra?'补充意见':'主组汇报'}</div>
 ${student?`<h3>整理复核意见</h3><p>${guide}</p><textarea maxlength="600" id="notes" placeholder="发现了什么 → 说明了什么 → 得出了什么结论">${esc(s.notes||'')}</textarea><small>仅本页暂存，请同步写在纸质档案上。</small>`:s.extra?`<h3>第 ${other} 组　补充</h3><p>请只补充一点，或直接表示同意。</p><div class="addline">补充证据　我们还发现……</div><div class="addline">补充观点　这也可以说明……</div><div class="addline">不同意见　依据这份史料，我们认为……</div>`:`<h3>${s.rep?'第 '+s.rep+' 组　汇报':'请确定汇报组'}</h3><div class="choose">${[g,g+1].map(j=>B('rep:'+j,'第 '+j+' 组',s.rep===j?'red':'ghost')).join('')}</div><p>${guide}</p><small>发现了什么　→　说明了什么　→　得出了什么结论</small>`}</section></div>`}
-function teacher(){let s=cur(),b=briefs[v][s.h];return `<section class="page analysis"><div class="meta">档案揭秘　/　教师讲解<span>第${cn[v]}卷　　0${s.h+1} / 02</span></div><h2>${b[0]}</h2><p>${b[1]}</p><table>${b.slice(2,-1).map(a=>'<tr>'+a.split('|').map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}</table><div class="take">${b.at(-1)}</div></section>`}
+function teacher(){let s=cur(),b=briefs[v][s.h];return `<section class="page analysis"><div class="meta">档案揭秘　/　教师讲解<span>第${cn[v]}卷　　0${s.h+1} / 02</span></div><div class="revisit"><b>问题${cn[s.h]}</b><p>${prompts[v][s.h]}</p></div><h2>${b[0]}</h2><p>${b[1]}</p><table>${b.slice(2,-1).map(a=>'<tr>'+a.split('|').map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}</table><div class="take">${b.at(-1)}</div></section>`}
 function chapter(){let s=cur(),a=ans[id()],fin=id()===ranges[v+1]-1
 let title={case:'进入基础解密',quiz:!a.show?'核对答案':fin?'调阅史料':'下一题',read:s.d===docs[v].length-1?'深度解密':'下一份史料',deep:'复核汇报',report:student?'完成整理':s.extra?'档案揭秘':'请另一组补充',brief:s.h?'复核通过':'下一项揭秘'}[pos]
-let extra={case:student?'':B('report','直接汇报','ghost'),read:B('compare','对读史料','ghost'),quiz:B('clear','重答','ghost'),deep:B('compare','史料对读','ghost'),brief:B('paperkeys','核对纸质档案','ghost'),report:student?'':B('compare','史料对读','ghost')}[pos]
+let extra={case:student?'':B('report','直接汇报','ghost'),read:B('compare','对读史料','ghost'),quiz:B('clear','重答','ghost'),deep:B('compare','史料对读','ghost'),brief:'',report:student?'':B('compare','史料对读','ghost')}[pos]
 return backdrop(vols[v].im)+`<main class="volume">${frameHead()}${({case:caseIntro,read:reader,quiz:questions,deep:thinking,report,brief:teacher})[pos]()}</main>`+foot(title,extra,pos==='case'?'四卷目录':'上一步','next',pos==='quiz'&&!a.val||pos==='report'&&!student&&!s.rep)}
 const summaryCells=[
  ['政治','1947','杜鲁门主义出台','1947','共产党和工人党情报局成立'],
@@ -877,7 +947,7 @@ function displayBoard(full=false){
 
 function closing(){return backdrop('air')+`<main class="assignment"><article class="page draft"><div class="meta">CW–16　/　最终复核<span>${end===5?'正式归档':'修订 '+end+' / 4'}</span></div><h2>美苏关系调查档案</h2>${list(end)}${end===5?stamp('复核通过','正式归档','signed'):''}</article><aside><div class="rubric">1945 — 1955　/　全班合卷</div><h2>${end===5?'正式归档':'从盟友到对手'}</h2><p>${end<4?introTitle[4]:'请核对四条结论，勾选“修订后归档”，在纸质档案上签名。'}</p>${B('board','查看课堂板书','ghost')}${end<4?B('direct:'+end,'回到第'+cn[end]+'卷汇报','ghost'):''}</aside></main>`+foot(end===5?'补充档案':end===4?'盖章归档':'修订第'+cn[end]+'条',B('hall','四卷目录','ghost'))}
 function render(){if(pos==='film')return;document.body.className=pos+' v'+v+(student?' student':'')
-mount(app,(pos==='end'?'':header())+({home:cover,task:intake,hall,final:closing,end:ending}[pos]||chapter)())
+mount(app,(pos==='end'?'':header())+({home:cover,task:intake,hall,verdict,final:closing,end:ending}[pos]||chapter)())
 score(pos==='end'?ep:-1);if($('#notes'))$('#notes').oninput=e=>cur().notes=e.target.value
 if(innerWidth<=900&&pos==='quiz'&&ans[id()].val){requestAnimationFrame(()=>{if(pos==='quiz')$('.quiz section')?.scrollIntoView({block:'center'})})}
 else if(innerWidth<=900&&pos==='read'&&cur().seen.includes(cur().d))$('.source')?.scrollIntoView({block:'center'})
@@ -896,6 +966,7 @@ for(let n=0;n<6&&app.offsetHeight>innerHeight+1;n++){size*=.976;main.style.fontS
 }
 function move(next){
 let s=cur(),a=ans[id()],dir=next?1:-1
+if(pos==='verdict')return changeVerdict(next)
 if(pos==='home')return next&&roll()
 if(pos==='film')return go(next?'task':'home')
 if(pos==='task')return go(next?'hall':'home')
@@ -908,9 +979,38 @@ if(next?id()+1<ranges[v+1]:s.q>0){s.q+=dir;return render()}
 }
 if(pos==='read'&&(next?s.d+1<docs[v].length:s.d>0)){s.d+=dir;return render()}
 if(pos==='report'){if(student&&next){s.prepared=true;return go('hall')}if(next&&!s.rep)return toast('请先选择汇报组');if(!student&&next!==!!s.extra){s.extra=next;return render()}if(next)s.h=0}
-if(pos==='brief'){if(next&&s.h){s.ok=true;thump();render();return popup('第'+cn[v]+'卷　/　复核通过',`<h3>${vols[v].title}</h3><p>${corrected[v]}</p>${keys()}<div class="dir">${B('hall','返回目录','under')}${records()==4?B('final','最终复核','red'):B('direct:'+st.findIndex(x=>!x.ok),'下一卷汇报','red')}</div>`)}if(!next&&!s.h){s.extra=true}else{s.h+=dir;return render()}}
+if(pos==='brief'){if(next&&s.h){revised=false;return go('verdict')}if(!next&&!s.h){s.extra=true}else{s.h+=dir;return render()}}
 go(phases[phases.indexOf(pos)+dir]||'hall')}
-function keys(){return `<div class="answerkey">${quiz.slice(ranges[v],ranges[v+1]).map((q,j)=>'<p>第 '+(j+1)+' 题　'+q[2]+'　'+q[3]+'</p>').join('')}<p>复核　${['国家利益和全球战略','控制西欧、遏制苏联','既非战争又非和平','两极格局'][v]}</p></div>`}
+let revised=false
+function verdict(){
+ const d=vols[v],done=revised
+ const body=done?'<span class="revisionText">'+corrected[v].replace(/。(?!$)/,'。<br class="sentenceGap">')+'</span>':'<span>'+ink(original[v])+'</span>'
+ const next=done?(records()===4?'最终复核':'下一卷汇报'):'显示修订结论'
+ return backdrop(d.im)+`<main class="ruling"><article class="decision ${done?'passed':''}" ${done?'':'data-a="next"'}><div class="meta"><span>第${cn[v]}卷　/　${d.title}</span><span>CW–16 / ${N(v+1)}</span></div><div class="decisionLine"><h2>${done?'修订结论':'待复核原句'}</h2>${stamp(done?'复核通过':'驳回重审',done?'APPROVED':'RETURNED')}</div><p class="quote" aria-live="polite">${body}</p></article></main>`+foot(next,B('hall','返回目录','ghost'),done?'查看原句':'返回讲解')
+}
+function changeVerdict(next){
+ if(!next&&!revised)return go('brief')
+ if(next&&revised){
+  const pending=st.findIndex(x=>!x.ok)
+  return action(pending<0?'final':'direct:'+pending)
+ }
+ revised=next
+ if(revised){cur().ok=true;thump()}
+ const page=$('.ruling'),frame=document.createElement('template')
+ frame.innerHTML=verdict()
+ if(revised&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const prev=page.querySelector('.quote span')
+  prev.className='priorText'
+  prev.setAttribute('aria-hidden','true')
+  frame.content.querySelector('.quote').append(prev)
+  prev.addEventListener('animationend',()=>prev.remove(),{once:true})
+  setTimeout(()=>prev.remove(),950)
+ }
+ page.replaceWith(frame.content.querySelector('.ruling'))
+ $('#app>footer').replaceWith(frame.content.querySelector('footer'))
+ fit()
+}
+
 
 
 async function action(act){
@@ -942,7 +1042,7 @@ pane.scrollTop=pane.scrollLeft=0
 pop.querySelector('[data-a=boardZoom]').innerHTML=I('zoom')+(large?'适应屏幕':'放大')
 return}
 
-if(k==='paperkeys')return popup('核对纸质档案　/　第'+cn[v]+'卷',keys()+B('close','返回','red'))
+
 if(k==='rules')return popup('档案复核专员　/　行动说明',`<h3>两组同查一卷，独立取证</h3><p>每组只调查所选的一卷。两组都要准备回答本卷的两个问题，汇报时由老师现场确定主讲组。另一组补充一条证据、观点或不同意见，也可表示同意。</p><p>查阅案情 30 秒 → 基础解密 1 分半 → 研读史料与讨论 5 分钟 → 准备汇报 1 分钟。</p><p>${guide}</p><p>其余各组边听边补齐个人纸质档案，最后统一签名。</p>${student?'':'<p>40 分钟安排　片头与委托 3 分钟，调查 8 分钟，依次汇报与揭秘 5、5、5、6 分钟，合卷 5 分钟，尾声 3 分钟。</p><p>本机独立运行，学生作答不上传。教师在目录中按卷进入复核汇报。方向键翻页，F 全屏，空格暂停影片。</p>'}${B('close','返回','red')}`)
 if(k==='timer')return popup('小组独立调查　/　8 分钟',`<h2 class="clock">${timeText()}</h2><div class="dir">${B('run',deadline?'暂停':'开始 / 继续','red')+B('retrytime','重置','under')+B('close','收起')}</div>`)
 if(k==='run'||k==='retrytime'){pop.close();if(k==='retrytime'){deadline=0;rest=480}else if(deadline){updateTimer();deadline=0}else{if(!rest)rest=480;deadline=Date.now()+rest*1000}return render()}
@@ -974,6 +1074,7 @@ document.addEventListener('fullscreenchange',refreshTools);
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled){if(!ctx&&sound)audioInit();action(b.dataset.a)}})
 document.addEventListener('keydown',e=>{if(e.target.matches("textarea,input:not([type=range]),select")||pop.open||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
 if(pos==='end'&&ep===4&&e.key==='Escape'){endControls();return}
+if(e.key==' '&&pos==='verdict'&&!e.target.closest('button')){e.preventDefault();action('next');return}
 if(e.key==' '&&pos=='film'){e.preventDefault();action('pause');return}
 if(e.target.type=='range')return;
 let k=({'ArrowRight':'next','ArrowLeft':'prev',f:'wide',F:'wide'})[e.key];if(k){e.preventDefault();action(k)}
@@ -991,7 +1092,7 @@ function group(k,title){g=groups[id=k]={title,fields:[]}}
 function add(obj,p,label,kind='',hint=''){let key=id+'.'+g.fields.length;g.fields.push(key);fieldset[key]={obj,p,label,kind,hint,base:obj[p],group:id}}
 function many(obj,labels){labels.forEach((l,i)=>add(obj,i,l))}
 group('cover','封面与调查委托');many(introTitle,['封面标题 · 第一行','封面标题 · 第二行','起始年','结束年','核心任务','驳回重审意见']);many(original,cn.split('').map(x=>'存疑结论 '+x+' · 用 * 标记存疑处'));
-group('mission','档案复核行动 · 情境介绍');many(mission,['案情','行动任务']);
+group('mission','复核委托与选卷页');many(mission,['委托情境','行动任务','选卷页主题']);
 group('film','片头 · 影像字幕');captions.forEach(([k],i)=>{add(captions[i],2,'镜头 '+(i+1)+'　时间与地点');add(captions[i],3,'画面字幕');add(captions[i],0,'镜头图片','photo')})
 vols.forEach((a,x)=>{
 let label='第'+cn[x]+'卷 · ';
@@ -1056,7 +1157,7 @@ function discard(){if(!dirty||confirm('放弃尚未保存的修改？')){dirty=f
 pop.addEventListener('cancel',e=>{if(pop.classList.contains('editor')&&!discard())e.preventDefault()});
 async function editAction(k,r){
 if(readingFile)return toast('正在读取图片，请稍候');
-if(k=='edit'){draft={...saved};dirty=false;return editor(({case:'v'+v,brief:'b'+v+cur().h,report:'h'+v,read:'d'+v+cur().d,quiz:'q'+id(),deep:'h'+v,end:'end',final:'final'})[pos]||'cover')}
+if(k=='edit'){draft={...saved};dirty=false;return editor(({task:'mission',hall:'mission',verdict:revised?'final':'cover',case:'v'+v,brief:'b'+v+cur().h,report:'h'+v,read:'d'+v+cur().d,quiz:'q'+id(),deep:'h'+v,end:'end',final:'final'})[pos]||'cover')}
 if(k=='tocover')return editor('picjacket');
 if(k=='editpic')return editor('pic'+(draft[r]??fieldset[r].base));
 if(k=='restore'){if(confirm('将本节还原到打开该文件时的内置内容？保存后生效。')){for(let f of groups[category].fields){delete draft[f];if(embedded.data[f]!==undefined)draft[f]=embedded.data[f]}dirty=true;editor(category)}return}
