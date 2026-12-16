@@ -110,10 +110,10 @@ button.red:disabled{opacity:.55}body{--tint:#1d3027;--wash:#b48647;--spot:36%;--
 .blackboard{background:linear-gradient(140deg,#1f3c38e6,#102a27),var(--map);color:#fff4db;padding:2em;text-align:center;box-shadow:inset 0 0 0 5px #936a43}.blackboard p{color:#ffcf83}.lineup{display:grid;grid-template-columns:12% 19% 32% 37%;padding:.9em .3em;border-top:1px dashed #fbebcd66;font-size:1.16em}.lineup b{color:#edb774}
 .clock{font:1.18em var(--mono);color:var(--gold)}h2.clock{font-size:4em;text-align:center}
 .answerkey{background:#7b5b291a;border-left:3px solid #779586;padding:.6em 1.25em;margin-bottom:1em}.answerkey p{margin:.5em 0}
-.route{position:absolute;right:6vw;bottom:19%;padding:.8em 1.2em;background:#0d0e0de6;border-block:1px solid #ffdf9699;color:#ffdcaa}
-.route span{display:inline-block;width:6em;border-top:1px dashed #ffe3ab;margin:0 .8em;vertical-align:middle;position:relative}
-.route span:before{content:'';position:absolute;top:-1.7em;height:3.4em;border-left:4px solid #d13f29;left:50%;animation:divide 2s ease-out both}
-@keyframes divide{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+
+
+
 .wish p{font:650 1.26em/1.85 var(--ser);margin-bottom:1.5em;color:#ffda9d}.e4 .epiBar{animation:quiet 5s both}.e4:hover .epiBar:hover,.e4 .epiBar:focus-within{opacity:1!important}
 @keyframes quiet{0%,75%{opacity:1}100%{opacity:.23}}
 
@@ -154,7 +154,7 @@ button.red:disabled{opacity:.55}body{--tint:#1d3027;--wash:#b48647;--spot:36%;--
 .source.long{width:100%}.source.long p{font-size:1.06em}.tabs{display:flex;flex-wrap:wrap}.tabs button{padding:.55em;font-size:.88em}
 .ask,.testimony .ask,.analysis p{font-size:1.1em;gap:.6em}.evidence{font-size:.89em}.analysis h2{font-size:1.5em}.analysis table{font-size:.91em}.analysis td{padding:.43em}.take{font-size:1em}
 .hearing section{padding:1em}.blackboard{padding:1em .6em}.lineup{grid-template-columns:11% 22% 32% 35%;font-size:.88em;gap:0}.lineup span{padding-inline:.25em;overflow-wrap:anywhere}
-.route{position:relative;right:0;bottom:auto;font-size:.87em;margin-bottom:1em;width:max-content;max-width:100%}.e1{flex-direction:column;align-items:start;justify-content:center}.route span{width:3.6em}
+.e1{flex-direction:column;align-items:start;justify-content:center}
 .tele h2{font-size:1.78em}.filmShot h2{font-size:1.66em}.filmShot b{font-size:.83em}.wish p{font-size:1em}
 }
 @media(max-width:620px){
@@ -166,7 +166,7 @@ header{padding:0 2vw;gap:0}.brand{font-size:1.01em;letter-spacing:0}.home .brand
 .draft h2{font-size:1.4em}.returned{gap:.5em}.memofoot,.indexline{font-size:.88em}.source{padding:1.2em}.ask b{font-size:1.01em}.source p{font-size:1.1em}
 .mailer{font-size:1.61vw}.film .leaf.page{font-size:1.95em;inset:1em 0 auto;padding:1em 1.1em;translate:0 calc(-30em * var(--pull));min-height:29em}.leaf h3{font-size:1.32em}.film .leaf .finding{font-size:1.09em}.film .leaf .meta{font-size:.72em}
 .filmShot{height:72%;top:12%}.filmShot img{object-fit:contain}.shot1 img{object-fit:cover}.tele{padding:1em}.filmTools{gap:4px}.filmTools .ghost{padding:.4em}.filmTools span:nth-last-of-type(1){display:none}
-.dialog .directory{font-size:.84em}.directory>div>div{flex-wrap:wrap}.directory button{white-space:normal;padding:.32em}.route{font-size:.77em}
+.dialog .directory{font-size:.84em}.directory>div>div{flex-wrap:wrap}.directory button{white-space:normal;padding:.32em}
 }
 
 
@@ -400,6 +400,9 @@ dialog.boardSheet{--bar:50px;--sheetWidth:min(99vw,calc((99dvh - var(--bar) - 3p
 @media(max-width:900px){.decision .sentenceGap{display:none}}
 @media(prefers-reduced-motion:reduce){.decision .priorText{display:none}.decision.passed .revisionText{animation:none}}
 
+.thinking .ask.withHint{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:.48em}
+.thinking .ask.withHint .clue{grid-column:2;font:700 .72em/1.6 "PingFang SC","Microsoft YaHei",sans-serif;padding:.62em .95em}
+@media(max-width:900px){.thinking .ask.withHint .clue{font-size:.86em;padding:.55em .75em}}
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs>
 <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".37" numOctaves="3" result="noise"/><feColorMatrix in="noise" type="luminanceToAlpha" result="n"/><feComponentTransfer in="n" result="m"><feFuncA type="linear" slope="5" intercept="-1.48"/></feComponentTransfer><feComposite operator="in" in="SourceGraphic" in2="m"/></filter>
@@ -688,19 +691,25 @@ function openCurtain(){
  Array.from(box.querySelectorAll('.signal')).at(-1).addEventListener('animationend',done)
  if(pos==='read'&&v===0&&cur().d===3){let img=app.querySelector('.mount [data-img=plain]');if(img){img.src=src('curtain');img.dataset.img='curtain'}}
 }
-let music=null,screenMode=-1,hideBar
-function score(mode){
+let music=null,screenMode=-1,hideBar,scoreTimer
+function score(page){
+ // All three family pages share a single uninterrupted musical timeline.
+ const mode=page>=1&&page<=3?1:page
  if(screenMode===mode)return
  screenMode=mode
+ clearTimeout(scoreTimer)
  if(music){
- let now=ctx.currentTime,old=music;old.gain.cancelScheduledValues(now);old.gain.setTargetAtTime(0,now,mode==4?.6:.14)
+ let now=ctx.currentTime,old=music;const level=old.gain.value
+ old.gain.cancelScheduledValues(now);old.gain.setValueAtTime(level,now)
+ old.gain.setTargetAtTime(0,now,mode===4?.82:.14)
  setTimeout(()=>old.disconnect(),mode===4?4300:1200);music=null
  }
- if(mode<3||!sound)return
+ if(mode<1||!sound)return
  audioInit();if(!master)return
- const bus=ctx.createGain(),start=ctx.currentTime+.05
+ const bus=ctx.createGain()
+ let start=ctx.currentTime+.05
  bus.connect(master);music=bus
- bus.gain.value=.0001;bus.gain.linearRampToValueAtTime(.68,start+1.45)
+ bus.gain.setValueAtTime(.0001,ctx.currentTime);bus.gain.linearRampToValueAtTime(.68,start+1.45)
  const tone=(note,delay,length,level,soft=false)=>{
  for(const [mult,amp] of (soft?[[1,1],[1.003,.31]]:[[1,1],[2.003,.26],[3.001,.075],[4.012,.03]])){
  const o=ctx.createOscillator(),g=ctx.createGain(),t=start+delay
@@ -710,11 +719,22 @@ function score(mode){
  o.start(t);o.stop(t+length+.1)
  }}
  const motif=mode===4?[[0,50,57,66],[3,43,55,62],[6,45,57,64],[8.8,38,57,62]]:[[0,47,54,62],[4,43,55,59],[8,50,57,66],[12,45,52,64],[16,43,55,62],[20,45,57,64],[24,50,57,66]]
- for(let [at,low,mid,high] of motif){tone(low,at,6,.072,true);tone(mid,at+.35,6,.04,true);tone(high,at+.15,5,.069)}
  const phrase=mode===4?[[.7,69],[1.95,66],[3.42,62],[4.35,59],[6.6,61],[8.8,62]]:[[1,66],[2.75,69],[5,62],[6.5,59],[9.25,69],[11,66],[14,64],[17.5,59],[18.5,62],[21,64],[22.8,61],[24.8,62]]
- for(let [at,n] of phrase)tone(n,at,5.1,.065)
- bus.gain.setValueAtTime(.68,start+(mode===4?2:23))
- bus.gain.exponentialRampToValueAtTime(.0001,start+(mode===4?13:30))
+ function schedulePhrase(){
+  if(music!==bus)return
+  if(start<ctx.currentTime)start=ctx.currentTime+.02
+  for(let [at,low,mid,high] of motif){tone(low,at,6,.072,true);tone(mid,at+.35,6,.04,true);tone(high,at+.15,5,.069)}
+  for(let [at,n] of phrase)tone(n,at,5.1,.065)
+  if(mode===4){
+   // Leave the final lines audible, then fade with the waving photograph.
+   bus.gain.setValueAtTime(.68,start+7)
+   bus.gain.exponentialRampToValueAtTime(.0001,start+14.5)
+  }else{
+   start+=28
+   scoreTimer=setTimeout(schedulePhrase,Math.max(100,(start-ctx.currentTime-3)*1000))
+  }
+ }
+ schedulePhrase()
 }
 function endControls(){
  let bar=$('.e4 .epiBar');if(!bar)return
@@ -727,7 +747,7 @@ app.addEventListener('pointermove',e=>{if(e.clientY>innerHeight*.87&&(Math.abs(e
 function ending(){
 let r=family[ep-1],letter=ep===3&&r[4]==='rpt';
 if(ep===4)return `<div class="epilogue e4">${im('wave')}<div class="wish"><h2><span>${introTitle[6]}</span><span>${introTitle[7]}</span></h2></div><div class="epiBar">${B('prev',I('prev'),'icon','上一页')+B('sound',I(sound?'sound':'mute'),'icon','音乐开关')+B('edit',I('pen'),'icon','编辑课件')+B('reprise','重播','ghost')+B('home','返回封面','ghost')}</div></div>`
-return `<div class="epilogue e${ep}${letter?' fromPaper':''}">${ep==0?`<div class="silence"><small>1955　→　1961　/　补充档案</small><h2>六年后，柏林。</h2><p>还有一种安全，属于每一个普通人。<br>请放下笔，把手中的档案翻过来。</p></div>`:`${letter?'<div class="address mount">'+photo('rpt')+clip+'</div>':im(r[4])}${ep===1?'<div class="route">西柏林 · 父亲<span></span>东柏林 · 母子</div>':''}<div class="story"><div class="rubric">柏林　/　斯塔霍维兹一家　·　${r[0]}</div><h2>${r[1]}</h2><p>${r[2]}</p><p>${r[3]}</p>
+return `<div class="epilogue e${ep}${letter?' fromPaper':''}">${ep==0?`<div class="silence"><small>1955　→　1961　/　补充档案</small><h2>六年后，柏林。</h2><p>还有一种安全，属于每一个普通人。<br>请放下笔，把手中的档案翻过来。</p></div>`:`${letter?'<div class="address mount">'+photo('rpt')+clip+'</div>':im(r[4])}<div class="story"><div class="rubric">柏林　/　斯塔霍维兹一家　·　${r[0]}</div><h2>${r[1]}</h2><p>${r[2]}</p><p>${r[3]}</p>
 ${B('speech','据德国总统武尔夫纪念讲话转述 '+I('doc'),'ghost')}</div>${letter?'':'<small class="disclaim">时代背景照片，图中人物并非斯塔霍维兹一家。</small>'}`}
 <div class="epiBar">${B('prev',I('prev'),'icon','上一页')}${B('speech','史料出处','ghost')+B('edit',I('pen'),'icon','编辑课件')}${B('sound',I(sound?'sound':'mute'),'icon','音效开关')+B('next',['翻开补充档案','几个月后','两年后','尾声'][ep]+I('next'),'ghost')}</div></div>`}
 let ctx,master,buf,filmRAF,clock0,sec,playing=false,frame,filmTime,typedCount;
@@ -794,8 +814,13 @@ function hall(){return backdrop('dark')+`<div class="atlas"></div><main class="c
 function ev(){return `<div class="evidence">${labels[v].map((d,j)=>B('evi:'+j,I('doc')+d,'tag')).join('')}${v===3?B('img:group','同盟地图','tag'):''}</div>`}
 function frameHead(){let a=vols[v];return `<div class="headrow"><div>${B('hall',I('menu')+' 第'+cn[v]+'卷','label','返回四卷')}<h2>${a.title}</h2><i>${a.dates}</i></div><nav>${steps.slice(0,student?5:6).map((t,i)=>B(phases[i],t,phases[i]==pos?'active':'')).join('')}</nav></div>`}
 function caseIntro(){let a=vols[v];return `<div class="splash"><section><div class="rubric">FILE　${N(v+1)}　/　${team(v)}　 ·　${a.dates}</div><h1>${a.title}</h1><div class="subtitle">${a.sub}</div><div class="target"><b>存疑结论　${N(v+1)}</b><p>${ink(original[v])}</p></div></section><article class="page memo">${clip}<div class="meta">案情摘要<span>档号　CW–16 / ${N(v+1)}</span></div><p>${a.ctx}</p>${v===1?`<div class="frontdoc"><b>前情档案　·　杜鲁门国会咨文</b><p>${policy[0][3].replaceAll('*','')}</p>${B('evi:0','查阅出处 '+I('doc'),'under')}</div>`:`<div class="indexline">${labels[v].map((t,i)=>B('evi:'+i,N(i+1)+'　'+t,'')).join('')}</div>`}<div class="memofoot">基础解密　${ranges[v+1]-ranges[v]} 题　 /　 深度解密　2 问</div></article></div>${B('img:'+a.im,I('zoom')+photos[a.im][0]+'　'+photos[a.im][1],'imgcredit')}`}
-function thinking(){return `<article class="page thinking">${clip}<div class="meta">深度解密　/　${team(v)}<span>请引用档案中的证据</span></div>${promptRows()}<div class="clue">${prompts[v][2]}</div></article>${ev()}`}
-function promptRows(){return prompts[v].slice(0,2).map((s,i)=>`<div class="ask"><b>0${i+1}</b><p>${s}</p></div>`).join('')}
+function thinking(){return `<article class="page thinking">${clip}<div class="meta">深度解密　/　${team(v)}<span>请引用档案中的证据</span></div>${promptRows(true)}${v===1?'':'<div class="clue">'+prompts[v][2]+'</div>'}</article>${ev()}`}
+function promptRows(inquiry=false){
+ return prompts[v].slice(0,2).map((s,i)=>{
+  const hint=inquiry&&v===1&&i===0
+  return `<div class="ask${hint?' withHint':''}"><b>0${i+1}</b><p>${s}</p>${hint?'<div class="clue">'+prompts[v][2]+'</div>':''}</div>`
+ }).join('')
+}
 const guide='我们是第____组，负责复核____问题。通过查阅____档案，我们发现____。这说明____。因此，我们得出的结论是____。'
 function report(){
 let s=cur(),g=2*v+1,other=2*g+1-s.rep
@@ -938,11 +963,11 @@ if(k==='draw'||k==='again')return openCurtain()
 if(k==='halt'){let paused=$('.atlasFrame').classList.toggle('freeze');$('[data-a=halt]').innerHTML=paused?I('play')+'继续':I('pause')+'暂停';return}
 if(k=='close'){if(!pop.classList.contains('editor')||discard())pop.close();return}
 if(k=='sound'||k=='wide'){
- if(k=='sound'){sound=!sound;audioInit();if(pos==='end'&&ep>=3){if(sound&&!music){screenMode=-1;score(ep)}endControls()}else snd(480,.1,.11)}
+ if(k=='sound'){sound=!sound;audioInit();if(pos==='end'&&ep>=1){if(sound&&!music){screenMode=-1;score(ep)}endControls()}else snd(480,.1,.11)}
  else try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('请用浏览器的全屏功能')}
  return refreshTools()}
 if(k=='pause'){if(pos!='film')return;playing=!playing;cancelAnimationFrame(filmRAF);$('[data-a=pause]').innerHTML=I(playing?'pause':'play');if(playing){clock0=performance.now()-sec*1000;tick()}return}
-if(k=='next'||k=='prev'){if(pos!=='end'||ep<2)snd(950,.24,.13,true);return move(k=='next')}
+if(k=='next'||k=='prev'){if(pos!=='end')snd(950,.24,.13,true);return move(k=='next')}
 if(k=='handout'){let link=document.createElement('a');link.download='美苏关系调查档案·学生双面打印版.pdf';link.href='data:application/pdf;base64,'+paperPDF;link.click();return}
 if(k=='reset')return popup('重新授课','<p>清除本次课堂的作答、追问与批注记录，保留课件内容和你的编辑。</p>'+B('startover','重新开始','red'));
 if(k=='img')return imagePanel(r);
